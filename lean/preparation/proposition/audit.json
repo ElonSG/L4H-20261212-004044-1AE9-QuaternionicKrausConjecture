@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifiers allow the zero Hilbert space and empty carriers. A nonzero eligible state, where required, entails nonempty carriers by Parseval.",
+      "clause": "ambient-spaces",
+      "conclusion": "The spaces, measures and families precede the implications, so the ensuing entropy chain ranges over each choice satisfying the stated frame conditions.",
+      "definitions": "The opposite quaternion module implements a right action. A real nonnegative diagonal, definiteness, first-slot additivity, second-slot right linearity, conjugate symmetry and the square-root norm implement Definition One dot Nine.",
+      "dependencies": "The target uses Mathlib quaternions, the opposite ring, normed additive groups, completeness, measurable spaces and measures. The chosen quaternion sigma algebra is Borel.",
+      "hypotheses": "Completeness uses the norm specified by the inner product. The two measures and both families carry the explicit frame conditions in the next clauses.",
+      "nonvacuity": "The quaternionic line with one unit vector on each singleton counting-measure space realizes the ambient data and both frame assumptions.",
+      "quantifiers": "The target ranges over every complete right quaternionic Hilbert space and both arbitrary index types with their measurable spaces, measures and frame maps.",
+      "scope_and_credit": "Krishna gives the original right-space axioms in Definition One dot Nine on pages four and five, and quantifies the spaces and frames in Conjecture Two dot Fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Infinite total measure is allowed. Each squared-coefficient integral is nevertheless finite whenever that frame satisfies its Parseval identity.",
+      "clause": "measurable-parseval",
+      "conclusion": "Each Lean identity equates an extended nonnegative integral to the finite embedded squared norm. Together the two identities give the displayed equality chain.",
+      "definitions": "The coefficients put the frame vector in the first inner-product slot. Each squared quaternionic modulus is integrated against the measure of its own index space.",
+      "dependencies": "Borel measurability of the coefficient and continuity of quaternionic modulus make its square measurable. Nonnegative integration represents the source integrals.",
+      "hypotheses": "Both quaternion-valued coefficient maps are Borel measurable. Both squared-coefficient integrals must equal the squared Hilbert norm for each vector.",
+      "nonvacuity": "A singleton counting-measure space with the unit vector in the quaternionic line has a single coefficient with modulus equal to the norm of the tested vector.",
+      "quantifiers": "Both coefficient and frame identity hypotheses quantify over all vectors in the common space, including vectors outside the entropy domain.",
+      "scope_and_credit": "Krishna states the measurable coefficient and energy identity in Definition Two dot Seven on page ten and applies them to both frames in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value one is allowed at each index. The pointwise norm inequalities also apply to indices in a measurable set of measure zero.",
+      "clause": "pointwise-frame-bounds",
+      "conclusion": "Together with quaternionic Cauchy–Schwarz, these bounds constrain both normalized squared coefficients and every pairwise overlap by one.",
+      "definitions": "One-boundedness is an upper bound by one on the norm of each frame vector, with the norm induced by the quaternionic inner product.",
+      "dependencies": "The pointwise hypotheses use the same norm that is tied to the diagonal of the inner product. Their consequences use quaternionic Cauchy–Schwarz.",
+      "hypotheses": "Both pointwise norm bounds accompany the two continuous Parseval hypotheses before the universal quantification over the entropy state.",
+      "nonvacuity": "The unit vector in the quaternionic line has norm one and supplies an instance of each bound on the singleton counting-measure example.",
+      "quantifiers": "The first bound ranges over every index of the first family and the second bound ranges independently over every index of the second family.",
+      "scope_and_credit": "Krishna defines one-boundedness in Definition Two dot Eight on page ten and includes it for each frame in Conjecture Two dot Fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty index carrier forces the whole space to be zero by its Parseval identity. Null indices still contribute to the nonvanishing conditions when carriers are nonempty.",
+      "clause": "common-entropy-domain",
+      "conclusion": "Exactly the eligible states proceed to the normalization and entropy chain. Lean uses three implications under the universal state binder.",
+      "definitions": "The common entropy domain is the intersection of the two coefficient nonvanishing domains, with the nonzero vector condition required by real norm division.",
+      "dependencies": "The zero vector has zero coefficients by right linearity. With a nonzero state, Parseval yields nonempty index carriers and the norm is positive.",
+      "hypotheses": "The state conditions demand pointwise nonvanishing under each coefficient map and use the original, unnormalized vector in both tests.",
+      "nonvacuity": "In the singleton quaternionic line example, the scalar unit vector is a nonzero state and both of its coefficients are the scalar unit.",
+      "quantifiers": "Every vector of the common space is tested. The subsequent inequality applies to each nonzero vector whose coefficients are nonzero at every index of both frames.",
+      "scope_and_credit": "The nonvanishing sets appear below the entropy formula on page ten. The nonzero real division convention on page five supplies the normalization domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every eligible coefficient density is positive and at most one. A unit density is allowed and its logarithm evaluates to zero.",
+      "clause": "normalized-densities",
+      "conclusion": "The normalized state has norm one. Evaluation of the shared density at the two frame maps gives exactly the two displayed indexed densities.",
+      "definitions": "The real inverse of the norm is embedded in the quaternions and acts on the right through the opposite module. Density is squared quaternionic modulus.",
+      "dependencies": "The norm compatibility and right scalar law identify normalized coefficients with the original coefficients scaled by the inverse real norm.",
+      "hypotheses": "The nonzero state makes its real norm invertible. Right linearity preserves the coefficient nonvanishing tests when the state is normalized.",
+      "nonvacuity": "In the singleton quaternionic line example the unit state is unchanged by normalization and both densities are identically one.",
+      "quantifiers": "For each eligible state the same normalized vector is used, and the density is evaluated separately on each vector of each indexed family.",
+      "scope_and_credit": "Krishna gives the right-division convention on page five. The two named densities abbreviate the normalized squared coefficients in the page ten entropy formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit density contributes zero. Infinite entropy is represented as positive infinity, which can be added to the other extended nonnegative entropy.",
+      "clause": "shannon-entropies",
+      "conclusion": "With a nonnegative integrand, embedding the real pointwise value into extended nonnegative reals implements the source expression with its minus sign.",
+      "definitions": "Each Shannon entropy is the integral of negative density times its natural logarithm. The nonnegative integral retains possible positive infinity.",
+      "dependencies": "The coefficient measurability hypotheses and the ordinary real logarithm on positive densities justify the nonnegative integral interpretation on arbitrary measures.",
+      "hypotheses": "One-boundedness and quaternionic Cauchy–Schwarz bound each normalized coefficient density by one. The common domain ensures the density is positive.",
+      "nonvacuity": "For the singleton line with unit state each integrand is zero, so both entropies are defined and finite in this admissible example.",
+      "quantifiers": "The two integrals are formed for every eligible state and range over their respective carriers using the measures supplied with the two frames.",
+      "scope_and_credit": "The formula for continuous Shannon entropy is given on page ten. Each frame in Krishna’s conjecture uses that same definition with its own measure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Overlap one is allowed and gives the real endpoint zero. Eligibility forces positive overlap, so evaluating the logarithm uses its ordinary positive-real domain.",
+      "clause": "overlap-and-inequality",
+      "conclusion": "Lean puts the embedded lower endpoint below the extended entropy sum and asserts the real nonnegativity of that endpoint as the second conjunct.",
+      "definitions": "Overlap is the real supremum of the range of quaternionic cross-coefficient moduli. The lower endpoint is negative two times the natural logarithm of that supremum.",
+      "dependencies": "The bounded nonempty range justifies the real supremum. Nonnegativity of the real endpoint makes its extended nonnegative embedding faithful.",
+      "hypotheses": "Parseval on a nonzero vector from the first frame yields a positive cross modulus. Pointwise norm bounds and Cauchy–Schwarz give an upper bound of one.",
+      "nonvacuity": "The singleton quaternionic line example has overlap one and entropy sum zero, so the chain has an actual instance including its endpoint.",
+      "quantifiers": "The supremum ranges over every ordered index pair. The conjunction is required for every eligible state of every pair of frames satisfying the preceding hypotheses.",
+      "scope_and_credit": "Krishna states both inequalities in Conjecture Two dot Fourteen on page twelve. The older Deutsch result uses the arithmetic mean of one and the overlap.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1561392590a49fc1641ae9aa42acd97139ae8389b035017a5aa6460139a9dc27",
+  "repository": "lean4human/L4H-20261212-004044-1AE9-QuaternionicKrausConjecture",
+  "reviewer_operation": "site-review-EimvgBCoHQK7QrXJ81tFNU5yWBIjthAV7UchCjZebX4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full conjecture on page twelve is covered by seven byte-anchored clauses. The definition of the right quaternionic Hilbert space and its division convention come from pages four and five. Page ten specifies both frame conditions and the Shannon entropy domain and integrals. The target keeps arbitrary spaces and measures, both pointwise norm bounds, every-index coefficient nonvanishing, the normalized densities and the entropy sum with extended values. The pointwise supremum is taken over both carriers and both inequalities of the conjecture are preserved.",
+  "source_digest": "56f3e972825b45791641a07eeff26cd1932dcea21ef139e2bc0b3244f6a3683a",
+  "target_id": "proposition"
+}

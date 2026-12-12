@@ -24,6 +24,30 @@
           "value": "该猜想问 Maassen–Uffink 熵下界能否推广到四元数连续 Parseval 标架，其中下界由两组标架的逐点重叠决定。"
         }
       },
+      "review": {
+        "boundary_cases": "Unit overlap yields a zero lower endpoint. Infinite entropy is retained as an extended value. A zero Hilbert space, or an empty carrier with a Parseval identity, provides no eligible state. Indices in null sets still enter the pointwise assumptions and supremum.",
+        "correspondence": {
+          "conclusion": "The sum of the two continuous Shannon entropies is at least negative twice the natural logarithm of the pointwise cross-coefficient supremum. That same real lower endpoint is nonnegative.",
+          "correspondence": "The frozen manuscript matches the two Parseval identities through a displayed chain and separates the normalized densities, entropies, overlap and conjectured inequality. The target encodes these operations and both inequality directions.",
+          "definitions": "The opposite quaternion module and the displayed inner-product laws implement the right Hilbert structure. Right real division normalizes the state, squared coefficient moduli give the densities, and nonnegative integration gives the Shannon entropies.",
+          "hypotheses": "The Hilbert space is complete. Both coefficient maps are measurable and satisfy the Parseval identities for all vectors, each frame is bounded by one pointwise, and each admissible state has nonzero coefficients at every index of both frames.",
+          "reviewer": "site-review-EimvgBCoHQK7QrXJ81tFNU5yWBIjthAV7UchCjZebX4",
+          "scope": "This is Conjecture Two dot Fourteen in Krishna’s paper. Question Two dot Twelve on the same page asks about equality in the separate Deutsch inequality with an averaged overlap endpoint.",
+          "source_statement": "K. Mahesh Krishna states the Quaternionic Kraus Conjecture on page twelve of the first arXiv version. It quantifies over both measure spaces, both frames and every state in their common entropy domain."
+        },
+        "dependencies": "The comparison uses Definition One dot Nine, the real division convention on page five, Definitions Two dot Seven and Two dot Eight and the entropy formula on page ten. The frozen target imports Mathlib for the ambient structures, logarithm, real supremum and nonnegative integral.",
+        "domains": "The Hilbert space and both measure spaces are arbitrary. The common entropy domain requires nonzero coefficients at all indices, and its states have nonzero norm for the stated division convention.",
+        "evidence": {
+          "audit_sha256": "194a4677edd7cd289c37a61ba80029e77fc63cf1a757a747b6117e63a0650e25",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1561392590a49fc1641ae9aa42acd97139ae8389b035017a5aa6460139a9dc27"
+        },
+        "nonvacuity": "The quaternionic line with one unit vector on each singleton counting-measure space and the unit state satisfies all premises. Both densities and the overlap are one. For any eligible state, the Parseval identities make the carriers nonempty and ensure a positive cross overlap.",
+        "preparer": "site-publication-137aa90adbba2124eb2089b17677cd3fc393201a",
+        "reviewer": "site-review-EimvgBCoHQK7QrXJ81tFNU5yWBIjthAV7UchCjZebX4",
+        "source_sha256": "56f3e972825b45791641a07eeff26cd1932dcea21ef139e2bc0b3244f6a3683a",
+        "target_digest": "07bed5483d7b89b6679df310a37cd0e563ab0d5b23b147cecd5bbf12cccaa11f"
+      },
       "source": {
         "authors": [
           "K. Mahesh Krishna"
@@ -34,7 +58,7 @@
         "revision": "137aa90adbba2124eb2089b17677cd3fc393201a",
         "sha256": "56f3e972825b45791641a07eeff26cd1932dcea21ef139e2bc0b3244f6a3683a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "07bed5483d7b89b6679df310a37cd0e563ab0d5b23b147cecd5bbf12cccaa11f"
     }
   }
