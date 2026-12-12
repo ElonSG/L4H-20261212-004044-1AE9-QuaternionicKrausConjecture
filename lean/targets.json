@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004044-1AE9-QuaternionicKrausConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A nonzero $x\\in\\mathcal Q$ belongs to the common entropy domain when $\\langle\\tau_\\alpha,x\\rangle\\ne 0$ for every $\\alpha\\in\\Omega$ and $\\langle\\omega_\\beta,x\\rangle\\ne 0$ for every $\\beta\\in\\Delta$. For such a state, write $x/\\|x\\|$ for right multiplication by the inverse of the real norm, and define the two densities\n$$\np_\\tau(\\alpha)=|\\langle\\tau_\\alpha,x/\\|x\\|\\rangle|^2,\n\\qquad p_\\omega(\\beta)=|\\langle\\omega_\\beta,x/\\|x\\|\\rangle|^2.\n$$\nUse the natural logarithm to define the Shannon entropies, allowing $+\\infty$.\n$$\nS_\\tau(x)=-\\int_\\Omega p_\\tau(\\alpha)\\log p_\\tau(\\alpha)\\,d\\mu(\\alpha),\n\\qquad\nS_\\omega(x)=-\\int_\\Delta p_\\omega(\\beta)\\log p_\\omega(\\beta)\\,d\\nu(\\beta).\n$$\nLet the overlap be the pointwise supremum over all index pairs.\n$$\nc=\\sup_{\\alpha\\in\\Omega,\\,\\beta\\in\\Delta}\n|\\langle \\tau_\\alpha,\\omega_\\beta\\rangle|.\n$$\nProve or refute that every such pair of frames and every such state satisfy\n$$\nS_\\tau(x)+S_\\omega(x)\\ge -2\\log c\\ge 0.\n$$",
+          "title": "Quaternionic Kraus Conjecture",
+          "value": "The conjecture asks whether the full Maassen–Uffink entropy lower bound extends to quaternionic continuous Parseval frames through the pointwise overlap of two frames."
+        },
+        "zh": {
+          "statement": "取共同熵定义域中的任意非零 $x\\in\\mathcal Q$，即对每个 $\\alpha\\in\\Omega$ 都有 $\\langle\\tau_\\alpha,x\\rangle\\ne 0$，且对每个 $\\beta\\in\\Delta$ 都有 $\\langle\\omega_\\beta,x\\rangle\\ne 0$。以 $x/\\|x\\|$ 表示用实数范数的倒数右乘 $x$，并定义两个密度\n$$\np_\\tau(\\alpha)=|\\langle\\tau_\\alpha,x/\\|x\\|\\rangle|^2,\n\\qquad p_\\omega(\\beta)=|\\langle\\omega_\\beta,x/\\|x\\|\\rangle|^2.\n$$\n用自然对数定义 Shannon 熵，允许熵取 $+\\infty$。\n$$\nS_\\tau(x)=-\\int_\\Omega p_\\tau(\\alpha)\\log p_\\tau(\\alpha)\\,d\\mu(\\alpha),\n\\qquad\nS_\\omega(x)=-\\int_\\Delta p_\\omega(\\beta)\\log p_\\omega(\\beta)\\,d\\nu(\\beta).\n$$\n取所有指标对上的逐点上确界作为重叠量。\n$$\nc=\\sup_{\\alpha\\in\\Omega,\\,\\beta\\in\\Delta}\n|\\langle \\tau_\\alpha,\\omega_\\beta\\rangle|.\n$$\n证明或否证下列不等式对任意这样的标架对及共同熵定义域内的每个状态均成立。\n$$\nS_\\tau(x)+S_\\omega(x)\\ge -2\\log c\\ge 0.\n$$",
+          "title": "四元数 Kraus 猜想",
+          "value": "该猜想问 Maassen–Uffink 熵下界能否推广到四元数连续 Parseval 标架，其中下界由两组标架的逐点重叠决定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. Mahesh Krishna"
+        ],
+        "locator": "Section Two, Conjecture Two dot Fourteen, page twelve. The frame definitions and entropy domain appear on page ten.",
+        "path": "README.md",
+        "prior_credit": "K. Mahesh Krishna formulated the quaternionic continuous-frame conjecture. K. Kraus proposed the earlier entropic bound for complementary observables, and H. Maassen and J. B. M. Uffink established the bound for finite-dimensional complex orthonormal bases. Krishna proved the quaternionic Deutsch bound for one-bounded continuous Parseval frames in the same paper.",
+        "revision": "137aa90adbba2124eb2089b17677cd3fc393201a",
+        "sha256": "56f3e972825b45791641a07eeff26cd1932dcea21ef139e2bc0b3244f6a3683a"
+      },
+      "state": "preparing",
+      "target_digest": "07bed5483d7b89b6679df310a37cd0e563ab0d5b23b147cecd5bbf12cccaa11f"
+    }
+  }
 }
