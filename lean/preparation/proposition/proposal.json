@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(\\Omega,\\mu)$ and $(\\Delta,\\nu)$ be arbitrary measure spaces, and let $\\mathcal Q$ be a complete right quaternionic Hilbert space. Take two one-bounded continuous Parseval frames $(\\tau_\\alpha)_{\\alpha\\in\\Omega}$ and $(\\omega_\\beta)_{\\beta\\in\\Delta}$ for $\\mathcal Q$.",
+      "id": "ambient-spaces",
+      "lean_fragment": "  ∀ (Q : Type*) (_ : NormedAddCommGroup Q)\n    (_ : Module (MulOpposite (Quaternion ℝ)) Q) (_ : CompleteSpace Q)\n    (innerQ : Q → Q → Quaternion ℝ),\n    (∀ x : Q, innerQ x x = ((innerQ x x).re : Quaternion ℝ)) →\n    (∀ x : Q, 0 ≤ (innerQ x x).re) →\n    (∀ x : Q, innerQ x x = 0 → x = 0) →\n    (∀ x y z : Q, innerQ (x + y) z = innerQ x z + innerQ y z) →\n    (∀ (x y : Q) (q : Quaternion ℝ),\n      innerQ x ((MulOpposite.op q) • y) = innerQ x y * q) →\n    (∀ x y : Q, innerQ x y = star (innerQ y x)) →\n    (∀ x : Q, ‖x‖ = Real.sqrt (innerQ x x).re) →\n    ∀ (Ω : Type*) (Δ : Type*) (_ : MeasurableSpace Ω) (_ : MeasurableSpace Δ)\n      (μ : MeasureTheory.Measure Ω) (ν : MeasureTheory.Measure Δ)\n      (τ : Ω → Q) (ω : Δ → Q),\n      letI : MeasurableSpace (Quaternion ℝ) := borel (Quaternion ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $y\\in\\mathcal Q$ the coefficient maps $\\alpha\\mapsto\\langle\\tau_\\alpha,y\\rangle$ and $\\beta\\mapsto\\langle\\omega_\\beta,y\\rangle$ are measurable and satisfy\n$$\n\\int_\\Omega |\\langle \\tau_\\alpha,y\\rangle|^2\\,d\\mu(\\alpha)\n= \\|y\\|^2\n= \\int_\\Delta |\\langle \\omega_\\beta,y\\rangle|^2\\,d\\nu(\\beta).\n$$",
+      "id": "measurable-parseval",
+      "lean_fragment": "      (∀ x : Q, Measurable (fun α : Ω => innerQ (τ α) x)) →\n      (∀ x : Q, Measurable (fun β : Δ => innerQ (ω β) x)) →\n      (∀ x : Q,\n        MeasureTheory.lintegral μ (fun α : Ω => ENNReal.ofReal (‖innerQ (τ α) x‖ ^ 2)) =\n          ENNReal.ofReal (‖x‖ ^ 2)) →\n      (∀ x : Q,\n        MeasureTheory.lintegral ν (fun β : Δ => ENNReal.ofReal (‖innerQ (ω β) x‖ ^ 2)) =\n          ENNReal.ofReal (‖x‖ ^ 2)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bounds $\\|\\tau_\\alpha\\|\\le 1$ and $\\|\\omega_\\beta\\|\\le 1$ hold for every index.",
+      "id": "pointwise-frame-bounds",
+      "lean_fragment": "      (∀ α : Ω, ‖τ α‖ ≤ 1) →\n      (∀ β : Δ, ‖ω β‖ ≤ 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonzero $x\\in\\mathcal Q$ belongs to the common entropy domain when $\\langle\\tau_\\alpha,x\\rangle\\ne 0$ for every $\\alpha\\in\\Omega$ and $\\langle\\omega_\\beta,x\\rangle\\ne 0$ for every $\\beta\\in\\Delta$.",
+      "id": "common-entropy-domain",
+      "lean_fragment": "      ∀ x : Q, x ≠ 0 →\n        (∀ α : Ω, innerQ (τ α) x ≠ 0) →\n        (∀ β : Δ, innerQ (ω β) x ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For such a state, write $x/\\|x\\|$ for right multiplication by the inverse of the real norm, and define the two densities\n$$\np_\\tau(\\alpha)=|\\langle\\tau_\\alpha,x/\\|x\\|\\rangle|^2,\n\\qquad p_\\omega(\\beta)=|\\langle\\omega_\\beta,x/\\|x\\|\\rangle|^2.\n$$",
+      "id": "normalized-densities",
+      "lean_fragment": "        let normalized := (MulOpposite.op ((‖x‖⁻¹ : ℝ) : Quaternion ℝ)) • x\n        let density (v : Q) : ℝ := ‖innerQ v normalized‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the natural logarithm to define the Shannon entropies, allowing $+\\infty$.\n$$\nS_\\tau(x)=-\\int_\\Omega p_\\tau(\\alpha)\\log p_\\tau(\\alpha)\\,d\\mu(\\alpha),\n\\qquad\nS_\\omega(x)=-\\int_\\Delta p_\\omega(\\beta)\\log p_\\omega(\\beta)\\,d\\nu(\\beta).\n$$",
+      "id": "shannon-entropies",
+      "lean_fragment": "        let entropyIntegrand (v : Q) : ENNReal :=\n          ENNReal.ofReal (-(density v) * Real.log (density v))\n        let entropyTau := MeasureTheory.lintegral μ (fun α : Ω => entropyIntegrand (τ α))\n        let entropyOmega := MeasureTheory.lintegral ν (fun β : Δ => entropyIntegrand (ω β))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let the overlap be the pointwise supremum over all index pairs.\n$$\nc=\\sup_{\\alpha\\in\\Omega,\\,\\beta\\in\\Delta}\n|\\langle \\tau_\\alpha,\\omega_\\beta\\rangle|.\n$$\nProve or refute that every such pair of frames and every such state satisfy\n$$\nS_\\tau(x)+S_\\omega(x)\\ge -2\\log c\\ge 0.\n$$",
+      "id": "overlap-and-inequality",
+      "lean_fragment": "        let c := sSup (Set.range (fun i : Ω × Δ => ‖innerQ (τ i.1) (ω i.2)‖))\n        let lowerBound := -2 * Real.log c\n        ENNReal.ofReal lowerBound ≤ entropyTau + entropyOmega ∧ 0 ≤ lowerBound",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-137aa90adbba2124eb2089b17677cd3fc393201a",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement quantifies over arbitrary measure spaces, complete right quaternionic Hilbert spaces and two one-bounded continuous Parseval frames. It retains pointwise eligibility for the state, the possibility of infinite entropy and both inequalities in the proposed chain.",
+      "credit": "K. Mahesh Krishna proposed the quaternionic continuous-frame conjecture and proved the associated Deutsch bound. K. Kraus proposed the earlier entropic bound for complementary observables. Hans Maassen and J. B. M. Uffink established the finite dimensional complex orthonormal basis bound.",
+      "motivation": "The conjecture asks whether the Maassen–Uffink lower bound for Shannon entropy extends from finite dimensional complex orthonormal bases to one-bounded continuous quaternionic Parseval frames. The proposed endpoint uses the supremum of the moduli of the cross coefficients across all pairs of frame indices.",
+      "statement": "A nonzero $x\\in\\mathcal Q$ belongs to the common entropy domain when $\\langle\\tau_\\alpha,x\\rangle\\ne 0$ for every $\\alpha\\in\\Omega$ and $\\langle\\omega_\\beta,x\\rangle\\ne 0$ for every $\\beta\\in\\Delta$. For such a state, write $x/\\|x\\|$ for right multiplication by the inverse of the real norm, and define the two densities\n$$\np_\\tau(\\alpha)=|\\langle\\tau_\\alpha,x/\\|x\\|\\rangle|^2,\n\\qquad p_\\omega(\\beta)=|\\langle\\omega_\\beta,x/\\|x\\|\\rangle|^2.\n$$\nUse the natural logarithm to define the Shannon entropies, allowing $+\\infty$.\n$$\nS_\\tau(x)=-\\int_\\Omega p_\\tau(\\alpha)\\log p_\\tau(\\alpha)\\,d\\mu(\\alpha),\n\\qquad\nS_\\omega(x)=-\\int_\\Delta p_\\omega(\\beta)\\log p_\\omega(\\beta)\\,d\\nu(\\beta).\n$$\nLet the overlap be the pointwise supremum over all index pairs.\n$$\nc=\\sup_{\\alpha\\in\\Omega,\\,\\beta\\in\\Delta}\n|\\langle \\tau_\\alpha,\\omega_\\beta\\rangle|.\n$$\nProve or refute that every such pair of frames and every such state satisfy\n$$\nS_\\tau(x)+S_\\omega(x)\\ge -2\\log c\\ge 0.\n$$",
+      "title": "Quaternionic Kraus Conjecture"
+    },
+    "zh": {
+      "contribution": "形式化对任意测度空间、完备右四元数 Hilbert 空间及两组一有界连续 Parseval 标架量化，保留共同熵定义域的逐点非零条件、熵可取正无穷以及原文的两段不等式。",
+      "credit": "K. Mahesh Krishna 提出四元数连续标架猜想，并在同一论文证明相应的 Deutsch 下界。K. Kraus 曾为互补可观测量提出较早的熵下界猜想，H. Maassen 和 J. B. M. Uffink 证明了有限维复正交归一基情形。",
+      "motivation": "猜想询问有限维复正交归一基的 Maassen–Uffink 熵下界能否推广到一有界连续四元数 Parseval 标架。所求下界由两组标架所有指标对的交叉内积模的上确界决定。",
+      "statement": "取共同熵定义域中的任意非零 $x\\in\\mathcal Q$，即对每个 $\\alpha\\in\\Omega$ 都有 $\\langle\\tau_\\alpha,x\\rangle\\ne 0$，且对每个 $\\beta\\in\\Delta$ 都有 $\\langle\\omega_\\beta,x\\rangle\\ne 0$。以 $x/\\|x\\|$ 表示用实数范数的倒数右乘 $x$，并定义两个密度\n$$\np_\\tau(\\alpha)=|\\langle\\tau_\\alpha,x/\\|x\\|\\rangle|^2,\n\\qquad p_\\omega(\\beta)=|\\langle\\omega_\\beta,x/\\|x\\|\\rangle|^2.\n$$\n用自然对数定义 Shannon 熵，允许熵取 $+\\infty$。\n$$\nS_\\tau(x)=-\\int_\\Omega p_\\tau(\\alpha)\\log p_\\tau(\\alpha)\\,d\\mu(\\alpha),\n\\qquad\nS_\\omega(x)=-\\int_\\Delta p_\\omega(\\beta)\\log p_\\omega(\\beta)\\,d\\nu(\\beta).\n$$\n取所有指标对上的逐点上确界作为重叠量。\n$$\nc=\\sup_{\\alpha\\in\\Omega,\\,\\beta\\in\\Delta}\n|\\langle \\tau_\\alpha,\\omega_\\beta\\rangle|.\n$$\n证明或否证下列不等式对任意这样的标架对及共同熵定义域内的每个状态均成立。\n$$\nS_\\tau(x)+S_\\omega(x)\\ge -2\\log c\\ge 0.\n$$",
+      "title": "四元数 Kraus 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004044-1AE9-QuaternionicKrausConjecture",
+  "review_scope": {
+    "boundary_cases": "Unit overlap yields a zero lower endpoint. Infinite entropy is retained as an extended value. A zero Hilbert space, or an empty carrier with a Parseval identity, provides no eligible state. Indices in null sets still enter the pointwise assumptions and supremum.",
+    "correspondence": {
+      "conclusion": "The sum of the two continuous Shannon entropies is at least negative twice the natural logarithm of the pointwise cross-coefficient supremum. That same real lower endpoint is nonnegative.",
+      "correspondence": "The frozen manuscript matches the two Parseval identities through a displayed chain and separates the normalized densities, entropies, overlap and conjectured inequality. The target encodes these operations and both inequality directions.",
+      "definitions": "The opposite quaternion module and the displayed inner-product laws implement the right Hilbert structure. Right real division normalizes the state, squared coefficient moduli give the densities, and nonnegative integration gives the Shannon entropies.",
+      "hypotheses": "The Hilbert space is complete. Both coefficient maps are measurable and satisfy the Parseval identities for all vectors, each frame is bounded by one pointwise, and each admissible state has nonzero coefficients at every index of both frames.",
+      "reviewer": "site-review-EimvgBCoHQK7QrXJ81tFNU5yWBIjthAV7UchCjZebX4",
+      "scope": "This is Conjecture Two dot Fourteen in Krishna’s paper. Question Two dot Twelve on the same page asks about equality in the separate Deutsch inequality with an averaged overlap endpoint.",
+      "source_statement": "K. Mahesh Krishna states the Quaternionic Kraus Conjecture on page twelve of the first arXiv version. It quantifies over both measure spaces, both frames and every state in their common entropy domain."
+    },
+    "dependencies": "The comparison uses Definition One dot Nine, the real division convention on page five, Definitions Two dot Seven and Two dot Eight and the entropy formula on page ten. The frozen target imports Mathlib for the ambient structures, logarithm, real supremum and nonnegative integral.",
+    "domains": "The Hilbert space and both measure spaces are arbitrary. The common entropy domain requires nonzero coefficients at all indices, and its states have nonzero norm for the stated division convention.",
+    "nonvacuity": "The quaternionic line with one unit vector on each singleton counting-measure space and the unit state satisfies all premises. Both densities and the overlap are one. For any eligible state, the Parseval identities make the carriers nonempty and ensure a positive cross overlap.",
+    "preparer": "site-publication-137aa90adbba2124eb2089b17677cd3fc393201a",
+    "reviewer": "site-review-EimvgBCoHQK7QrXJ81tFNU5yWBIjthAV7UchCjZebX4",
+    "source_sha256": "56f3e972825b45791641a07eeff26cd1932dcea21ef139e2bc0b3244f6a3683a",
+    "target_digest": "07bed5483d7b89b6679df310a37cd0e563ab0d5b23b147cecd5bbf12cccaa11f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Mahesh Krishna"
+    ],
+    "locator": "Section Two, Conjecture Two dot Fourteen, page twelve. The frame definitions and entropy domain appear on page ten.",
+    "path": "README.md",
+    "prior_credit": "K. Mahesh Krishna formulated the quaternionic continuous-frame conjecture. K. Kraus proposed the earlier entropic bound for complementary observables, and H. Maassen and J. B. M. Uffink established the bound for finite-dimensional complex orthonormal bases. Krishna proved the quaternionic Deutsch bound for one-bounded continuous Parseval frames in the same paper.",
+    "revision": "137aa90adbba2124eb2089b17677cd3fc393201a",
+    "sha256": "56f3e972825b45791641a07eeff26cd1932dcea21ef139e2bc0b3244f6a3683a"
+  },
+  "source_digest": "56f3e972825b45791641a07eeff26cd1932dcea21ef139e2bc0b3244f6a3683a",
+  "sources": {
+    "README.md": {
+      "sha256": "56f3e972825b45791641a07eeff26cd1932dcea21ef139e2bc0b3244f6a3683a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (Q : Type*) (_ : NormedAddCommGroup Q)\n    (_ : Module (MulOpposite (Quaternion ℝ)) Q) (_ : CompleteSpace Q)\n    (innerQ : Q → Q → Quaternion ℝ),\n    (∀ x : Q, innerQ x x = ((innerQ x x).re : Quaternion ℝ)) →\n    (∀ x : Q, 0 ≤ (innerQ x x).re) →\n    (∀ x : Q, innerQ x x = 0 → x = 0) →\n    (∀ x y z : Q, innerQ (x + y) z = innerQ x z + innerQ y z) →\n    (∀ (x y : Q) (q : Quaternion ℝ),\n      innerQ x ((MulOpposite.op q) • y) = innerQ x y * q) →\n    (∀ x y : Q, innerQ x y = star (innerQ y x)) →\n    (∀ x : Q, ‖x‖ = Real.sqrt (innerQ x x).re) →\n    ∀ (Ω : Type*) (Δ : Type*) (_ : MeasurableSpace Ω) (_ : MeasurableSpace Δ)\n      (μ : MeasureTheory.Measure Ω) (ν : MeasureTheory.Measure Δ)\n      (τ : Ω → Q) (ω : Δ → Q),\n      letI : MeasurableSpace (Quaternion ℝ) := borel (Quaternion ℝ)\n      (∀ x : Q, Measurable (fun α : Ω => innerQ (τ α) x)) →\n      (∀ x : Q, Measurable (fun β : Δ => innerQ (ω β) x)) →\n      (∀ x : Q,\n        MeasureTheory.lintegral μ (fun α : Ω => ENNReal.ofReal (‖innerQ (τ α) x‖ ^ 2)) =\n          ENNReal.ofReal (‖x‖ ^ 2)) →\n      (∀ x : Q,\n        MeasureTheory.lintegral ν (fun β : Δ => ENNReal.ofReal (‖innerQ (ω β) x‖ ^ 2)) =\n          ENNReal.ofReal (‖x‖ ^ 2)) →\n      (∀ α : Ω, ‖τ α‖ ≤ 1) →\n      (∀ β : Δ, ‖ω β‖ ≤ 1) →\n      ∀ x : Q, x ≠ 0 →\n        (∀ α : Ω, innerQ (τ α) x ≠ 0) →\n        (∀ β : Δ, innerQ (ω β) x ≠ 0) →\n        let normalized := (MulOpposite.op ((‖x‖⁻¹ : ℝ) : Quaternion ℝ)) • x\n        let density (v : Q) : ℝ := ‖innerQ v normalized‖ ^ 2\n        let entropyIntegrand (v : Q) : ENNReal :=\n          ENNReal.ofReal (-(density v) * Real.log (density v))\n        let entropyTau := MeasureTheory.lintegral μ (fun α : Ω => entropyIntegrand (τ α))\n        let entropyOmega := MeasureTheory.lintegral ν (fun β : Δ => entropyIntegrand (ω β))\n        let c := sSup (Set.range (fun i : Ω × Δ => ‖innerQ (τ i.1) (ω i.2)‖))\n        let lowerBound := -2 * Real.log c\n        ENNReal.ofReal lowerBound ≤ entropyTau + entropyOmega ∧ 0 ≤ lowerBound\n",
+    "state": "preparing",
+    "target_digest": "07bed5483d7b89b6679df310a37cd0e563ab0d5b23b147cecd5bbf12cccaa11f"
+  },
+  "target_id": "proposition"
+}
